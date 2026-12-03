@@ -1,0 +1,84 @@
+{
+  "name": "Branching lesson",
+  "frontAngle": -180,
+  "genes": [
+    {
+      "name": "Root",
+      "shape": 0,
+      "connectionDistance": 1,
+      "stiffness": 1,
+      "nodes": [
+        {
+          "color": 2,
+          "cellType": {
+            "base": {}
+          },
+          "constructor": {
+            "geneIndex": 1,
+            "autoTriggerInterval": 60,
+            "separation": false,
+            "numBranches": 1,
+            "numConcatenations": 1
+          }
+        },
+        {
+          "color": 2,
+          "cellType": {
+            "generator": {}
+          }
+        },
+        {
+          "color": 2,
+          "cellType": {
+            "base": {}
+          },
+          "constructor": {
+            "geneIndex": 0,
+            "autoTriggerInterval": 120,
+            "separation": true,
+            "numBranches": 1,
+            "numConcatenations": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Limb",
+      "shape": 7,
+      "nodes": [
+        {
+          "color": 4,
+          "cellType": {
+            "base": {}
+          }
+        },
+        {
+          "color": 4,
+          "cellType": {
+            "base": {}
+          }
+        },
+        {
+          "color": 4,
+          "cellType": {
+            "muscle": {
+              "mode": {
+                "directMovement": {}
+              }
+            }
+          }
+        },
+        {
+          "color": 4,
+          "cellType": {
+            "sensor": {
+              "mode": {
+                "detectEnergy": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
