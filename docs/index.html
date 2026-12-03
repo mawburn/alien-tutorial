@@ -3,46 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive guide to feeding, growth, evolution and genome design in ALIEN 5.">
-  <meta name="theme-color" content="#080e10">
-  <title>ALIEN Genome Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <meta name="description" content="An interactive guide to how creatures feed, grow, sense, move and evolve in ALIEN 5.">
+  <meta name="theme-color" content="#ffffff">
+  <title>ALIEN Guide</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
-  <a class="skip" href="#content">Skip to lesson</a>
+  <a class="skip" href="#content">Skip to content</a>
   <header class="top">
     <div class="shell top-inner">
-      <a class="brand" href="#feeding"><span class="mark" aria-hidden="true"></span><strong>ALIEN</strong><span>Genome Lab</span></a>
-      <span class="version">ALIEN 5</span>
+      <a class="brand" href="#feeding">ALIEN Guide</a>
+      <span class="version">Version 5</span>
       <a class="source" href="https://github.com/chrxh/alien">ALIEN on GitHub</a>
     </div>
   </header>
   <div class="shell layout">
     <aside class="sidebar">
-      <div class="eyebrow">Field guide</div>
-      <nav id="lessons" aria-label="Lessons"></nav>
-      <div class="course-progress"><div><span>Your progress</span><output id="progress-count"></output></div><progress id="progress" max="9" value="0">0 of 9 lessons</progress></div>
+      <h2>Topics</h2>
+      <nav id="lessons" aria-label="Topics"></nav>
       <a class="docs-link" href="https://www.alien-project.org/#documentation">Official ALIEN docs</a>
     </aside>
     <main id="content" tabindex="-1">
       <section id="hero">
-        <p class="eyebrow" id="lesson-tag">Lesson 01 / 09</p>
-        <h1 id="title">Follow <em>the food.</em></h1>
+        <h1 id="title">Feeding and digestion</h1>
         <p class="intro" id="intro">Track how creatures turn particles and bites into energy they can use.</p>
       </section>
-      <div id="exercise"><p>Loading the genome examples…</p></div>
+      <div id="exercise"></div>
       <section class="lesson-notes" id="notes"></section>
-      <nav class="lesson-end" aria-label="Lesson controls">
-        <button class="button primary" id="complete" type="button">Mark complete</button>
-        <a class="button" id="next" href="#construction">Next lesson</a>
+      <nav class="lesson-end" aria-label="Browse topics">
+        <a id="previous" hidden></a>
+        <a id="next" href="#construction">Growth and reproduction</a>
       </nav>
-      <noscript><p>Enable JavaScript for the interactive lessons. The <a href="https://github.com/chrxh/alien/blob/develop/resources/docs/genomes.md">official genome guide</a> is also available.</p></noscript>
+      <noscript><p>Enable JavaScript for the demonstrations. The <a href="https://github.com/chrxh/alien/blob/develop/resources/docs/how-life-works.md">official ALIEN guide</a> is also available.</p></noscript>
     </main>
   </div>
-  <footer class="shell site-footer"><span>ALIEN Genome Lab</span><span>An unofficial learning companion for ALIEN 5</span><a href="https://github.com/mawburn/alien-tutorial">Tutorial source</a></footer>
+  <footer class="shell site-footer"><span>Unofficial ALIEN 5 guide</span><a href="https://github.com/mawburn/alien-tutorial">Guide source</a></footer>
 </body>
 </html>

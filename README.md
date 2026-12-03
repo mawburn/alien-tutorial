@@ -1,6 +1,6 @@
-# ALIEN Genome Lab
+# ALIEN Guide
 
-A browser-based tutorial companion for [ALIEN 5](https://github.com/chrxh/alien). Its nine lessons cover feeding and digestion, construction budgets, selection across generations, reading Stone Pond observations, all eight shape generators and all 14 cell types, signal relay, genome inspection, and a native-editor walkthrough. The population model is a simplified demonstration with reproducible starting conditions.
+A browser-based tutorial companion for [ALIEN 5](https://github.com/chrxh/alien). Its topics cover feeding and digestion, construction budgets, selection across generations, reading Stone Pond observations, all eight shape generators and all 14 cell types, cell-to-cell signal relay, editable neural networks, sensor-driven movement, genome inspection, and a native-editor walkthrough. The population model is a simplified demonstration with reproducible starting conditions.
 
 ## Run locally
 
@@ -21,4 +21,4 @@ In repository **Settings → Pages**, choose **Deploy from a branch** with **mai
 
 - Shape angles and additional connections were sampled from ALIEN's [ShapeGenerator.h](https://github.com/chrxh/alien/blob/dfd3ba5873cb51f768464275844d377e7edc4485/source/Data/ShapeGenerator.h). The diagrams use idealized geometry and schematic construction and signal exercises. See [upstream license](UPSTREAM-LICENSE).
 - Body-plan diagrams and cell role colors follow the [Stone Pond dashboard](https://github.com/mawburn/alien-sandbox). The four bundled Stone Pond JSON genomes retain their original data and [MIT license](docs/data/LICENSE). Branching lesson is a tutorial example.
-- Imported JSON genome files are read locally and stay in browser memory. Lesson completion and the desktop checklist are stored on the current browser.
+- Imported JSON genome files are read locally and stay in browser memory. The guide has no accounts or progress tracking.

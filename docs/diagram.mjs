@@ -32,44 +32,35 @@ export function diagram(canvas) {
       context.beginPath()
       context.moveTo(...positions[a])
       context.lineTo(...positions[b])
-      context.strokeStyle = extra ? '#6da89a' : '#456b63'
+      context.strokeStyle = extra ? '#7c8d97' : '#526470'
       context.lineWidth = extra ? 1.25 : Math.min(7, radius * .42)
       context.stroke()
     }
     positions.forEach(([x, y], index) => {
       if (index >= show) return
-      const color = cells[types[index]]?.[2] ?? '#79dfc2'
+      const color = cells[types[index]]?.[2] ?? '#9bc5bc'
       const ghost = index >= ghostFrom
       if (ghost) {
         context.beginPath()
         context.arc(x, y, radius, 0, 2 * Math.PI)
-        context.strokeStyle = '#4e6e67'
+        context.strokeStyle = '#9ba9b3'
         context.lineWidth = 1
         context.setLineDash([3, 4])
         context.stroke()
         context.setLineDash([])
         return
       }
-      const glow = context.createRadialGradient(x, y, radius * .55, x, y, radius * 2.25)
-      glow.addColorStop(0, color + (highlights.includes(index) ? '85' : '50'))
-      glow.addColorStop(1, color + '00')
-      context.fillStyle = glow
-      context.fillRect(x - radius * 2.25, y - radius * 2.25, radius * 4.5, radius * 4.5)
-      const fill = context.createRadialGradient(x - radius * .33, y - radius * .4, 0, x, y, radius * 1.12)
-      fill.addColorStop(0, color + 'ff')
-      fill.addColorStop(.36, color + 'bb')
-      fill.addColorStop(1, '#172b2d')
       context.beginPath()
       context.arc(x, y, radius, 0, 2 * Math.PI)
-      context.fillStyle = fill
+      context.fillStyle = color
       context.fill()
-      context.strokeStyle = color
+      context.strokeStyle = '#465763'
       context.lineWidth = Math.min(1.5, radius / 3)
       context.stroke()
       if (focus === index || highlights.includes(index)) {
         context.beginPath()
         context.arc(x, y, radius + Math.min(5, radius * .3), 0, 2 * Math.PI)
-        context.strokeStyle = focus === index ? '#fff2c2' : color + 'aa'
+        context.strokeStyle = focus === index ? '#174f82' : '#566b7e'
         context.lineWidth = 1
         context.stroke()
       }
@@ -84,7 +75,7 @@ export function diagram(canvas) {
     for (const [index, label] of captions) {
       if (!positions[index]) continue
       const [x, y] = positions[index]
-      context.fillStyle = '#d7eae5'
+      context.fillStyle = '#354653'
       context.font = '13px system-ui'
       context.textAlign = 'center'
       context.textBaseline = 'middle'

@@ -382,25 +382,14 @@ const steps = [
   'Set Construction on node 2 to Gene 0 with Separation on and an auto-trigger interval, such as 60. Place another seed with energy and observe the population.',
 ]
 
-export function buildExercise(root, getChecks, setChecks) {
+export function buildExercise(root) {
   root.innerHTML = lab(html`
     <h2>Before you start</h2>
     <p>Use the ALIEN 5 desktop app. Keep the simulation paused during setup so you can place and inspect the seed.</p>
     <a href="https://www.alien-project.org/#download">Get ALIEN</a>
     <div class="properties"><h3>What you should see</h3><p>The seed grows and releases a swimmer. It moves toward a detected patch of energy. Copies can grow as long as constructors receive energy.</p></div>`,
-    html`<div class="stage"><div class="stage-head"><h2>Desktop checklist</h2><span class="stat" id="checks"></span></div>
-    <div class="stage-content"><ol class="checklist">${steps.map((step, i) => html`<li><label><input type="checkbox" data-task="${i}">${step}</label></li>`).join('')}</ol></div>
+    html`<div class="stage"><div class="stage-head"><h2>Desktop walkthrough</h2></div>
+    <div class="stage-content"><ol class="instructions">${steps.map(step => html`<li>${step}</li>`).join('')}</ol></div>
     <div class="stage-content properties"><h3>Watch it feed</h3><p>In the detailed Phenotype preview, follow a sensor signal from node 5 toward node 0. Try changing one muscle to a Digestor so nearby cells can turn absorbed raw energy into usable energy.</p></div></div>`)
-  const tasks = [...root.querySelectorAll('[data-task]')]
-  function render() {
-    const checked = getChecks()
-    tasks.forEach((task, i) => { task.checked = checked.includes(i) })
-    root.querySelector('#checks').textContent = checked.length + ' / ' + steps.length + ' checked'
-  }
-  tasks.forEach(task => { task.onchange = () => {
-    setChecks(tasks.filter(item => item.checked).map(item => +item.dataset.task))
-    render()
-  } })
-  render()
   return () => {}
 }
