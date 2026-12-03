@@ -1,6 +1,6 @@
 # ALIEN Genome Lab
 
-A browser-based tutorial companion for [ALIEN 5](https://github.com/chrxh/alien). It covers all eight shape generators, all 14 cell types, construction and separation, sensor-to-muscle signals, Stone Pond genome examples, and a native-editor walkthrough.
+A browser-based tutorial companion for [ALIEN 5](https://github.com/chrxh/alien). Its nine lessons cover feeding and digestion, construction budgets, selection across generations, reading Stone Pond observations, all eight shape generators and all 14 cell types, signal relay, genome inspection, and a native-editor walkthrough. The population model is a simplified demonstration with reproducible starting conditions.
 
 ## Run locally
 
@@ -8,7 +8,7 @@ Requires a recent Node.js release. From the repository root, run:
 
 ```sh
 node scripts/serve.mjs
-node --test scripts/model.test.mjs
+node --test scripts/*.test.mjs
 ```
 
 The preview is at http://127.0.0.1:4173/. The site in `docs/` is static and has no build command or backend.

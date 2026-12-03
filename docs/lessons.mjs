@@ -23,13 +23,29 @@ export const cells = {
   defender: ['Defender', 'A', '#a8b0bd', 'Interaction', 'Protects against attackers or injectors, depending on mode.'],
   reconnector: ['Reconnector', 'G', '#8bc288', 'Interaction', 'Makes or breaks bonds in response to signals and target filters.'],
   detonator: ['Detonator', 'X', '#ff896b', 'Interaction', 'Triggers an explosion after a configurable countdown.'],
-  digestor: ['Digestor', 'D', '#5fc482', 'Feeding', 'Helps convert incoming raw energy into usable energy after contact with energy particles.'],
+  digestor: ['Digestor', 'D', '#5fc482', 'Feeding', 'Converts raw energy from particle absorption or bites into usable energy. Raw energy can flow in from directly connected cells.'],
   memory: ['Memory', 'Me', '#aa9af7', 'Signals', 'Records, replays or integrates signals, depending on mode. This cell type adds modes beyond the memory outputs every cell has.'],
   communicator: ['Communicator', 'T', '#67c9e8', 'Signals', 'Sends or receives signals between nearby cells without a physical bond.'],
   void: ['Void', 'E', '#838a94', 'Structure', 'Dissolves after construction and leaves a gap. Keep it away from gene ends and use a solid path back to the last node.'],
 }
 
 export const lessons = [
+  ['feeding', 'Feeding & digestion', 'Follow <em>the food.</em>', 'Track how creatures turn particles and bites into energy they can use to stay alive, move and build.', [
+    ['Grazers and hunters', 'Plant-like creatures can live on particles. A Stone Pond grazer can get food by biting plant-like creatures, while a hunter bites animals. In Creature mode, an attacker needs a current sensor tag and a nearby eligible target. Filters, range and the food chain color matrix shape who eats whom. ' + link('cell-types.md#attacker', 'Attacker reference')],
+    ['Energy returns to the world', 'Cells can share usable energy across bonds. Movement, attack costs, radiation and death release energy. It can return to the external pool through backflow or appear as particles, including at radiation sources. The demo uses fixed transfers and leaves out action costs. ' + link('energy.md', 'Energy reference')],
+  ]],
+  ['construction', 'Growth & reproduction', 'Build the <em>next cell.</em>', 'Spend a constructor’s reserve and usable surplus on a new body. Change the funding source and see what happens when fuel runs short.', [
+    ['Growing a limb or a new creature', 'A constructor builds one node per successful trigger. It inserts each new cell between itself and the previous one. Node 0 ends up farthest away. The cells activate when that copy is complete. Building a limb without Separation keeps it attached. Building Gene 0 with Separation releases an offspring.'],
+    ['From food to offspring', 'A digestor turns collected raw energy into usable energy. A connected cell can share usable surplus with a constructor. The demo uses the default 100 energy per cell. When enabled, its pool covers any shortfall. ALIEN also applies per-color inflow limits and thresholds. ' + link('genomes.md#how-construction-works', 'Construction reference')],
+  ]],
+  ['evolution', 'Evolution', 'Watch a <em>population change.</em>', 'Start with identical replicators. Let inherited variants compete for food, then change where the food is.', [
+    ['When a genome changes', 'In ALIEN, a creature can mutate its genome when it starts building its first offspring. It then uses that genome for later offspring. A seed placed from the editor passes on its original genome. Mutations can change wiring, cell properties, construction settings, and gene or node structure.'],
+    ['Why one body spreads', 'The compact grazer is cheaper to build. The mobile forager can collect more in scattered food. In the demo, their population shares change through paid births and deaths. In ALIEN, open Browser › Simulations › Featured › Evolution/Presets to run a world where physics, feeding and cell networks determine the outcome. ' + link('evolution.md', 'Native experiment guide')],
+  ]],
+  ['observe', 'Read the pond', 'See what is <em>happening.</em>', 'Switch between the signals and counts you can inspect when creatures spread, stop building or change what they eat.', [
+    ['Read the world and the genome together', 'Statistics gives you population and energy trends. The genome shows what a creature could do. Inspect a live cell to see what it is doing, such as sensing, spending energy or successfully constructing.'],
+    ['Try two branches of the same experiment', 'Save a world and compare runs under one change, such as moving a radiation source or restricting a prey color. Record the same time-step checkpoints and compare energy, births and lineage shares. ' + link('evolution.md#watching-evolution', 'Statistics and lineages')],
+  ]],
   ['shapes', 'Shape generators', 'Build a <em>body plan.</em>', 'Explore how ALIEN’s eight shape generators arrange cells, one node at a time.', [
     ['Read a genome', 'The genome contains genes. Gene 0 is the root body. Each gene has an ordered list of nodes, and each node defines one cell. The shape generator supplies its geometry and structural bonds.'],
     ['Try it in ALIEN', 'Open Editor › Genome editor (Alt+W), select Gene 0, and add nine nodes in total. Choose Rectangle, then step through Phenotype. ' + link('genomes.md#shapes', 'Shape reference')],
@@ -37,10 +53,6 @@ export const lessons = [
   ['cells', 'Cell types', 'Give cells <em>a job.</em>', 'Explore every cell type and assign functions to a small body. A constructor can be added to any non-void cell.', [
     ['Type and color', 'Type determines how the cell acts. Customization color can change how world parameters affect it, such as which creatures it can target. The lab diagrams use color to show cell type.'],
     ['Homogeneous cell type', 'Enable this gene setting to use the first node’s type and type-specific settings for every cell. Constructor, neural network and color settings still belong to individual nodes. ' + link('cell-types.md', 'Cell type reference')],
-  ]],
-  ['construction', 'Constructors', 'Grow a <em>creature.</em>', 'Follow a constructor from its first cell to a finished copy, then compare self-reproduction with a limb.', [
-    ['Where growth happens', 'Each new cell goes between the constructor and the previous cell. Node 0 ends up farthest away. The cells in a copy activate when that copy is complete.'],
-    ['Energy and validity', 'A cell normally costs 100 energy. The constructor pays from its reserve, then usable surplus. An enabled external pool can help. Check the Gene network for unreachable genes, unsafe void placements and self-cycles outside the root. ' + link('genomes.md#how-construction-works', 'Construction reference')],
   ]],
   ['signals', 'Signals & movement', 'Send a <em>signal.</em>', 'Aim a sensor, change its output and watch a chain of muscles receive the signal one cycle at a time.', [
     ['What a network sees', 'A cell combines its neighbors’ eight signal channels with connection weights. Its network also sees four local memory values, energy, recent attack, age and speed. It calculates eight outgoing channels and four memory outputs.'],

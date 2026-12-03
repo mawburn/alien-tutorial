@@ -2,18 +2,10 @@ import { cells, shapes } from './lessons.mjs'
 import { phenotype, stepSignals, readGenome, nodeType } from './model.mjs'
 import { diagram, chain, line } from './diagram.mjs'
 
+import { button, lab, range, stage } from './lab-ui.mjs'
+import { fundCell, initialBudget } from './ecology-model.mjs'
+
 const html = String.raw
-const stage = (title, aria, buttons = '', footer = '') => html`
-  <div class="stage">
-    <div class="stage-head"><h2>${title}</h2><div class="buttons">${buttons}</div></div>
-    <div class="viewport"><canvas role="img" aria-label="${aria}"></canvas></div>
-    <div class="stage-foot">${footer}</div>
-  </div>`
-const lab = (controls, view) => '<div class="lab"><div class="controls">' + controls + '</div>' + view + '</div>'
-const range = (id, label, min, max, value, step = 1) => html`
-  <div class="range"><label for="${id}">${label}<output id="${id}-value"></output></label>
-  <input id="${id}" type="range" min="${min}" max="${max}" value="${value}" step="${step}"></div>`
-const button = (id, label) => html`<button id="${id}" class="button" type="button">${label}</button>`
 
 export function shapeExercise(root, data) {
   root.innerHTML = lab(html`
@@ -132,16 +124,19 @@ export function constructionExercise(root) {
     <h2>Constructor settings</h2>
     <label for="target">Gene to build</label><select id="target"><option value="0">Gene 0 · Root</option><option value="1">Gene 1 · Limb</option></select>
     <label><input type="checkbox" id="separate" checked> Separation</label>
-    <label><input type="checkbox" id="funded" checked> Enough energy for the next cell</label>
+    <label><input type="checkbox" id="guided"> Allow constructor inflow</label>
+    <dl class="energy-budget"><dt>Constructor reserve</dt><dd id="reserve"></dd><dt>Usable energy</dt><dd id="usable-budget"></dd><dt>External pool</dt><dd id="pool"></dd><dt>Energy in new cells</dt><dd id="built-energy"></dd></dl>
+    <p>Try building twice with inflow off, then turn it on. Each new cell costs 100 energy.</p>
     <div class="properties"><h3>Construction rules</h3><p>Branches build copies around the parent. Concatenations build copies end to end. Restart construction starts the shape over within one copy.</p></div>`,
     stage('Growth preview', 'Constructor and cells in build order', button('start-over', 'Reset') + button('grow', 'Build next cell'),
-      '<span class="stat" id="growth-status" aria-live="polite"></span>'))
+      '<span class="stat" id="growth-status"></span><span id="growth-event" aria-live="polite"></span>'))
   const $ = selector => root.querySelector(selector)
   const canvas = $('canvas')
   const view = diagram(canvas)
-  let built = 0
+  let budget = initialBudget()
 
   function render() {
+    const built = budget.built
     const limb = $('#target').value === '1'
     const total = limb ? 4 : 6
     const separated = $('#separate').checked
@@ -152,22 +147,37 @@ export function constructionExercise(root) {
     if (built && !(finished && separated)) bonds.push([built, 0, false])
     const outcome = separated ? 'Separate creature' : limb ? 'Attached limb' : 'Attached offspring'
     const state = finished ? outcome : built ? 'Under construction' : 'Ready'
-    const summary = built + ' / ' + total + ' cells · ' + state + (!finished && !$('#funded').checked ? ' · low energy' : '')
+    const summary = built + ' / ' + total + ' cells · ' + state
+    $('#reserve').textContent = budget.reserve
+    $('#usable-budget').textContent = budget.usable
+    $('#pool').textContent = budget.pool
+    $('#built-energy').textContent = built * 100
     $('#growth-status').textContent = summary
     canvas.setAttribute('aria-label', summary)
-    $('#grow').disabled = finished || !$('#funded').checked
+    $('#grow').disabled = finished
     view.set({
       points, bonds, show: built + 1, types: ['generator'],
       labels: ['C', ...line(total).map((_, index) => String(index))],
       captions: [[0, 'Constructor']], focus: built > 0 ? built : 0,
     })
   }
-  function reset() { built = 0; render() }
+  function reset() {
+    budget = initialBudget()
+    $('#growth-event').textContent = 'The constructor keeps 100 usable energy before it can spend its surplus.'
+    render()
+  }
   $('#target').onchange = reset
-  $('#separate').onchange = $('#funded').onchange = render
+  $('#separate').onchange = render
   $('#start-over').onclick = reset
-  $('#grow').onclick = () => { built++; render() }
-  render()
+  $('#grow').onclick = () => {
+    const result = fundCell(budget, $('#guided').checked)
+    budget = result.budget
+    $('#growth-event').textContent = result.spent
+      ? Object.entries(result.spent).filter(([, value]) => value).map(([source, value]) => value + ' from ' + source).join(' · ')
+      : 'Construction stalled. The constructor needs more surplus energy or access to the pool.'
+    render()
+  }
+  reset()
   return view.close
 }
 
@@ -380,8 +390,7 @@ export function buildExercise(root, getChecks, setChecks) {
     <div class="properties"><h3>What you should see</h3><p>The seed grows and releases a swimmer. It moves toward a detected patch of energy. Copies can grow as long as constructors receive energy.</p></div>`,
     html`<div class="stage"><div class="stage-head"><h2>Desktop checklist</h2><span class="stat" id="checks"></span></div>
     <div class="stage-content"><ol class="checklist">${steps.map((step, i) => html`<li><label><input type="checkbox" data-task="${i}">${step}</label></li>`).join('')}</ol></div>
-    <div class="stage-content properties"><h3>Check your understanding</h3><p>Which node should detect food for the default signal relay?</p>
-    <div class="row" id="answers">${button('head', 'Node 0')}${button('tail', 'Node 5')}</div><p class="quiz-result" role="status"></p></div></div>`)
+    <div class="stage-content properties"><h3>Watch it feed</h3><p>In the detailed Phenotype preview, follow a sensor signal from node 5 toward node 0. Try changing one muscle to a Digestor so nearby cells can turn absorbed raw energy into usable energy.</p></div></div>`)
   const tasks = [...root.querySelectorAll('[data-task]')]
   function render() {
     const checked = getChecks()
@@ -392,10 +401,6 @@ export function buildExercise(root, getChecks, setChecks) {
     setChecks(tasks.filter(item => item.checked).map(item => +item.dataset.task))
     render()
   } })
-  root.querySelector('#answers').onclick = event => {
-    if (event.target.id === 'tail') root.querySelector('.quiz-result').textContent = 'Correct. The receiver at node 4 listens to node 5, then the signal travels toward node 0.'
-    if (event.target.id === 'head') root.querySelector('.quiz-result').textContent = 'Try the other end. A default node usually listens to the next node in the gene.'
-  }
   render()
   return () => {}
 }

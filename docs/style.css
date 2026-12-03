@@ -110,7 +110,6 @@ summary { cursor: pointer; color: var(--accent); }
 .checklist { margin: .6rem 0 0; display: grid; gap: .5rem; padding: 0; list-style: none; }
 .checklist label { display: flex; align-items: baseline; gap: .55rem; }
 .checklist input { accent-color: var(--accent); min-width: 16px; }
-.quiz-result { min-height: 1.5rem; color: var(--accent) !important; margin-top: .5rem; }
 #file { width: 100%; color: var(--muted); font-size: .83rem; }
 figcaption { color: var(--muted); }
 [hidden] { display: none !important; }
@@ -139,3 +138,25 @@ figcaption { color: var(--muted); }
   .viewport { min-height: 255px; }
   .lesson-notes { grid-template-columns: minmax(0, 1fr); }
 }
+
+.eco-flow { display: grid; gap: 1.12rem; }
+.eco-flow section + section { padding-top: 1rem; border-top: 1px solid var(--line); }
+.eco-flow section h3 { font-size: 1.55rem; }
+.eco-flow section .buttons { margin-top: .65rem; }
+.eco-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr)); gap: 8px; }
+.eco-metric { display: flex; flex-direction: column; padding: .55rem .72rem; min-width: 0; background: #0c1618; border: 1px solid var(--line); border-radius: 8px; }
+.eco-metric span { color: var(--muted); font-size: .86rem; }
+.eco-metric output { font: 1.25rem var(--mono); color: var(--accent); }
+.energy-budget { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .55rem; margin: 0; font-size: .88rem; }
+.energy-budget dt { color: var(--muted); }
+.energy-budget dd { margin: 0; color: var(--accent); font-family: var(--mono); }
+.observation-picker { display: grid; gap: 6px; }
+.chart-key { display: flex; flex-wrap: wrap; color: var(--muted); column-gap: 12px; font-size: .82rem; }
+.chart-key span { display: inline-flex; align-items: center; gap: .45rem; }
+.chart-axis { justify-content: space-between; margin-top: -.75rem; }
+.population-chart { display: flex; gap: 2px; height: 150px; padding-inline: 8px; border-bottom: 1px solid var(--line); background: linear-gradient(to top, #253734 1px, transparent 1px) 0 0 / 100% 25%, #0d181a; }
+.population-round { display: flex; flex: 1 1 0; flex-direction: column-reverse; min-width: 0; max-width: 42px; }
+.population-round > div { border-radius: 2px 2px 0 0; }
+.census { max-height: 17rem; overflow: auto; }
+.census table { width: 100%; border-collapse: collapse; font-size: .86rem; text-align: right; }
+.census th, .census td { padding: .24rem; border-bottom: 1px solid var(--line); }

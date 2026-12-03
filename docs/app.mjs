@@ -1,5 +1,6 @@
 import { lessons } from './lessons.mjs'
 import { readGenome } from './model.mjs'
+import { evolutionExercise, feedingExercise, observationExercise } from './ecology.mjs'
 import { shapeExercise, cellExercise, constructionExercise, signalExercise, libraryExercise, buildExercise, libraryFiles } from './exercises.mjs'
 
 const $ = selector => document.querySelector(selector)
@@ -50,7 +51,7 @@ async function openLesson(focus = false) {
   $('#intro').textContent = intro
   $('#notes').innerHTML = notes.map(([heading, body]) => '<article class="note"><h2>' + heading + '</h2><p>' + body + '</p></article>').join('')
   $('#next').href = '#' + (lessons[index + 1]?.[0] ?? lessons[0][0])
-  $('#next').textContent = lessons[index + 1] ? 'Next · ' + lessons[index + 1][1] : 'Back to shapes'
+  $('#next').textContent = lessons[index + 1] ? 'Next · ' + lessons[index + 1][1] : 'Back to feeding'
   navigation()
   if (focus) {
     window.scrollTo(0, 0)
@@ -69,7 +70,7 @@ async function openLesson(focus = false) {
     } else if (id === 'build') {
       close = buildExercise(exercise, () => checks, updated => { checks = updated; save() })
     } else {
-      close = { cells: cellExercise, construction: constructionExercise, signals: signalExercise }[id](exercise)
+      close = { feeding: feedingExercise, cells: cellExercise, construction: constructionExercise, signals: signalExercise, evolution: evolutionExercise, observe: observationExercise }[id](exercise)
     }
   } catch (error) {
     if (current !== index) return
